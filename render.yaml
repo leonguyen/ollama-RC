@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: qwen3-openwebui
+
+    runtime: docker
+
+    plan: starter
+
+    autoDeploy: true
+
+    healthCheckPath: /
+
+    envVars:
+      - key: OLLAMA_HOST
+        value: 0.0.0.0:11434
+
+    disk:
+      name: ollama-data
+      mountPath: /root/.ollama
+      sizeGB: 20

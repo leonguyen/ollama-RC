@@ -2,8 +2,10 @@
 
 ollama serve &
 
-sleep 10
+sleep 15
 
-ollama pull qwen3:8b
+ollama pull qwen3:4b
 
-wait
+export OLLAMA_BASE_URL=http://127.0.0.1:11434
+
+/app/open-webui serve --host 0.0.0.0 --port 8080
