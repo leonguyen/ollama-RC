@@ -1,21 +1,25 @@
-app = "my-qwen3"
+# fly.toml app configuration file generated for ollama-fi on 2026-06-18T14:47:07Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-primary_region = "sin"
+app = 'ollama-fi'
+primary_region = 'sin'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  OLLAMA_HOST = "0.0.0.0"
+  OLLAMA_HOST = '0.0.0.0'
 
 [http_service]
-  internal_port = 11434
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = false
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
 [[vm]]
-  cpu_kind = "shared"
+  cpu_kind = 'shared'
   cpus = 4
   memory_mb = 8192
